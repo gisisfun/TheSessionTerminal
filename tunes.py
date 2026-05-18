@@ -188,6 +188,7 @@ def main():
         # load the tunes.csv file and make it real.
         file_update_time(my_wd,'tunes.csv',debug)
         tunes_df = file_read(my_wd,'tunes.csv')
+        tunes_df['fname']= tunes_df['name'].str.replace(", ",",")
         tunes_df['date'] = pd.to_datetime(tunes_df['date'])
         
         # load the sets file and do the same.
@@ -207,6 +208,7 @@ def main():
         
         file_update_time(my_wd,'aliases.csv',debug)
         alias_df = file_read(my_wd,'aliases.csv')
+        alias_df['fname'] = alias_df['name'].str.replace(", ",",")
         
         alias_df['name'] = alias_df['name'].apply( move_the_The)
         alias_df.alias = alias_df.alias.str.replace("'", "")
@@ -263,11 +265,11 @@ def main():
         
     # extract the tune, type, abc and mode for the supplied tune_id for all settings
     
-    tune_result = tunes_df.loc[tunes_df["tune_id"] == int(tune_id), ["name","type","abc","mode","meter","composer","date"]].reset_index(drop=True)
+    tune_result = tunes_df.loc[tunes_df["tune_id"] == int(tune_id), ["fname","name","type","abc","mode","meter","composer","date"]].reset_index(drop=True)
     tune_result["year"] = tune_result['date'].dt.year
     setting = tune_result.copy(deep=True).iloc[0].to_dict()
     #setting = first_setting.to_dict()
-    setting["clean_fname"] = clean_filename(setting.get("name") + " " +  str(tune_id))
+    setting["clean_fname"] = clean_filename(setting.get("fname") + " " +  str(tune_id))
     setting["tune_id"] = tune_id
    
     print(setting.get("name"))
@@ -295,7 +297,7 @@ def main():
     print('https://thesession.org/tunes/'+str(tune_id))
     print('\n')
     
-    tune_name = setting.get("name") 
+    tune_name = setting.get("fname") 
     result = subprocess.run(["uname", "-a"], capture_output=True, text=True, check=False)
     if 'android' not in result.stdout:
           # write it out to a file
@@ -310,9 +312,9 @@ def main():
           
           
           #quoted_clean_name = '\"' + clean_fname + '\"'
-#          command = ['bash','abc2pdf.sh',clean_fname ]
+        command = ['bash','pdfs.sh' ]
 #          print('command is',*command)
-#          result = subprocess.run(command,capture_output=True, text=True, check=False)
+        result = subprocess.run(command,capture_output=True, text=True, check=False)
 #          print(result)
           
       
