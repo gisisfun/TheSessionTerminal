@@ -120,7 +120,7 @@ def clean_filename(filename, replacement="_"):
     # Keep alphanumeric, underscores, hyphens, periods, and spaces
     # and replace all other with the replacement character.
     # The pattern [^a-zA-Z0-9_.\s-] matches any character NOT in the set.
-    cleaned_filename = re.sub(r'[^a-zA-Z0-9_.\s-]', replacement, filename)
+    cleaned_filename = re.sub(r'[^a-zA-Z0-9,_.\s-]', replacement, filename)
     
     # Optional: ensure no leading/trailing spaces, periods, or replacement chars
     cleaned_filename = cleaned_filename.strip(f" {replacement}.")
@@ -208,7 +208,7 @@ def main():
         
         file_update_time(my_wd,'aliases.csv',debug)
         alias_df = file_read(my_wd,'aliases.csv')
-        alias_df['fname'] = alias_df['name'].str.replace(", ",",")
+        alias_df[' fname'] = alias_df['name'].str.replace(", ",",")
         
         alias_df['name'] = alias_df['name'].apply( move_the_The)
         alias_df.alias = alias_df.alias.str.replace("'", "")
