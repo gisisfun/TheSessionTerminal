@@ -5,7 +5,7 @@ apt install abcmidi fluidsynth lame
 apt install python3
 apt install python3-pandas
 apt install sox libsox-fmt-all
-apt install timidity
+apt install timidity*
 apt install man
 apt autoremove
 apt install exiftool
