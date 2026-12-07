@@ -1,7 +1,7 @@
-#!/bin/bash
-abc="'pdf/$1.abc'"
-ps="'pdf/$1.ps'"
-pdf="'pdf/$1.pdf'"
+#! /bin/bash
+abc="'./pdf/$@.abc'"
+ps="'./pdf/$@.ps'"
+pdf="'./pdf/$@.pdf'"
 echo "processing $abc to $pdf"
 #echo "abcm2ps $abc -O $ps"
 eval "abcm2ps $abc -O $ps"
