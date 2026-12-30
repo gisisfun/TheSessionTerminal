@@ -5,10 +5,10 @@
 #  https://github.com/adactio/TheSession-data
 #  https://github.com/adactio/TheSession-archive
 # 2. from github repository TheSession-data make a copy of the files
-# csv/recordings.csv
-# csv/tunes.csv
-# csv/sets.csv
-# csv/alias.csv
+# csv/recordings.txt
+# csv/tunes.txt
+# csv/sets.txt
+# csv/alias.txt
 # place into the folder TheSessionTerminal with the tunes.py file.
 #
 # 3. configure/install a local webserver and modify the configuration variables ip_address. and port in tunes.py file. make the base folder of the weh server to the contents of the TheSession-data folder.
@@ -19,7 +19,7 @@
 
 # files meta data
 #
-# recordings.csv
+# recordings.txt
 #
 # id	
 # artist	
@@ -29,13 +29,13 @@
 # tune	
 # tune_id		
 
-# alias.csv
+# alias.txt
 #
 # tune_id
 # alias	
 # name		
 
-# sets.csv
+# sets.txt
 #
 # tuneset.
 # date 
@@ -50,7 +50,7 @@
 # mode  
 # abc
 
-# tunes.csv
+# tunes.txt
 #
 # tune_id
 # setting_id
@@ -63,11 +63,18 @@
 # username
 # composer
 
-# tune_popularity.csv
+# tune_popularity.txt
 # 
 # name	
 # tune_id	
 # tunebooks 
+
+# setting_popularity.txt
+#
+# name
+# tune_id
+# setting_id
+# popularity
 
 
 # issues:
@@ -185,29 +192,33 @@ def main():
     move_the_The = lambda x : "The " + x[:len(x)-5] if x[-5:] == ", The" else x 
     try:
         
-        # load the tunes.csv file and make it real.
-        file_update_time(my_wd,'tunes.csv',debug)
-        tunes_df = file_read(my_wd,'tunes.csv')
+        # load the tunes.txt file and make it real.
+        file_update_time(my_wd,'tunes.txt',debug)
+        tunes_df = file_read(my_wd,'tunes.txt')
         tunes_df['fname']= tunes_df['name'].str.replace(", ",",")
         tunes_df['date'] = pd.to_datetime(tunes_df['date'])
         
         # load the sets file and do the same.
-        file_update_time(my_wd,'sets.csv',debug)
-        sets_df = file_read(my_wd,'sets.csv')
+        file_update_time(my_wd,'sets.txt',debug)
+        sets_df = file_read(my_wd,'sets.txt')
         sets_df['name'] = sets_df['name'].apply( move_the_The )
         
-        # load the tune_popularity.csv file and the same stuff.
-        file_update_time(my_wd,'tune_popularity.csv',debug)
-        tune_popularity_df = file_read(my_wd,'tune_popularity.csv').drop(["name"], axis=1)
+        # load the tune_popularity.txt file and the same stuff.
+        file_update_time(my_wd,'tune_popularity.txt',debug)
+        tune_popularity_df = file_read(my_wd,'tune_popularity.txt').drop(["name"], axis=1)
         
         # add in tunebooks
         
         sets_df = sets_df. merge(tune_popularity_df[['tune_id','tunebooks']], left_on='tune_id', right_on='tune_id', how='left').sort_values(by=['tunebooks'], ascending=False)
-       
-        # load the alias.csv file and the same stuff.
         
-        file_update_time(my_wd,'aliases.csv',debug)
-        alias_df = file_read(my_wd,'aliases.csv')
+        # load the setting_popularity.txt file and the same stuff.
+        file_update_time(my_wd,'setting_popularity.txt',debug)
+        setting_popularity_df = file_read(my_wd,'setting_popularity.txt').drop(["name"], axis=1)
+       
+        # load the alias.txt file and the same stuff.
+        
+        file_update_time(my_wd,'aliases.txt',debug)
+        alias_df = file_read(my_wd,'aliases.txt')
         alias_df[' fname'] = alias_df['name'].str.replace(", ",",")
         
         alias_df['name'] = alias_df['name'].apply( move_the_The)
@@ -227,9 +238,9 @@ def main():
         
         alias_df = alias_df. merge(tunes_df[['tune_id','type']], left_on='tune_id', right_on='tune_id', how='left')
         
-        # load the recordings.csv file
-        file_update_time(my_wd,'recordings.csv',debug)
-        recordings_df = file_read(my_wd,'recordings.csv')
+        # load the recordings.txt file
+        file_update_time(my_wd,'recordings.txt',debug)
+        recordings_df = file_read(my_wd,'recordings.txt')
         
     except OSError:
         print('One or more files not found')
@@ -320,7 +331,7 @@ def main():
       
     enter_key()
     
-    # print out a list of artists from recordings.csv who have recorded the tune.
+    # print out a list of artists from recordings.txt who have recorded the tune.
     # convert series of artist names to a list after filtering for tune_id
     
     print('\nlist of artists\n')   
